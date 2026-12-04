@@ -71,3 +71,6 @@ Build 12: Mobile install artwork already includes the final three store buttons 
 
 
 Build 13: Install table of contents retains its native collapsed-by-default details/summary interaction and receives the shared lime border, including its open-state divider. Install stylesheet URL version incremented. Other pages unchanged.
+
+
+Build 14: slightly smaller/lighter homepage body copy; larger, medium-bold desktop TOC entries; neutral desktop navigation and TOC highlights; magenta mobile menu arrows/current-page text; FAQ and Support visible titles, subtitles and accents. Prior layouts, store assets, BACK control and Install collapsible TOC preserved.

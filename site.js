@@ -16,7 +16,13 @@
       const target = document.getElementById(link.hash.slice(1));
       if (target && target.getBoundingClientRect().top < 160) current = link;
     }
-    links.forEach(link => link.classList.toggle('active', link === current));
+    links.forEach(link => link.classList.remove('active'));
+    document.querySelectorAll('.mobile-nav .menu-section li a').forEach(link => {
+      const url = new URL(link.href, location.href);
+      const samePage = url.pathname === location.pathname;
+      if (samePage && current && url.hash === current.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
   };
   const alignBack = () => {
     if (!control) return;

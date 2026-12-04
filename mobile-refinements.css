@@ -104,3 +104,41 @@
 /* Build 13: keep Install TOC native collapsible; match green outlines. */
 .page-install details.toc-wrap.secondary-toc{border-color:var(--lime);}
 .page-install details.toc-wrap.secondary-toc[open] > .toc{border-top-color:var(--lime);}
+
+
+/* Build 14: typography, neutral contents/navigation, and mobile menu. */
+.page-index .hero-description{font-weight:500;}
+.page-index .feature-copy p{font-weight:600;}
+@media(min-width:761px){
+ .page-index .hero-description,.page-index .feature-copy p{font-size:38px;}
+ .document .toc a,.document .reference-toc a{font-size:30px;font-weight:600;line-height:1.35;}
+ .document .reference-toc strong,.document .toc strong{font-size:38px;font-weight:700;}
+ .page-install .toc-wrap>summary{font-size:30px;font-weight:600;}
+}
+@media(min-width:761px) and (max-width:900px){.page-index .hero-description,.page-index .feature-copy p{font-size:33px;}}
+@media(max-width:760px){
+ .page-index .hero-description{font-size:clamp(19px,6vw,26px);}
+ .page-index .feature-copy p{font-size:20px;}
+}
+/* No automatic color highlight in desktop navigation or contents lists. */
+.desktop-nav a:not(.github):is([aria-current],:hover,:focus-visible),.subnav a:is(.active,:hover,:focus-visible){color:var(--text);border-color:var(--border);}
+.document .reference-toc a:is(:hover,:focus-visible),.document .toc a:is(:hover,:focus-visible){color:var(--text);}
+.document .reference-toc .toc-number,.document .reference-toc a:first-of-type .toc-number{background:transparent;color:var(--lime);border-color:var(--lime);font-weight:400;}
+@media(max-width:760px){.document .reference-toc a:first-of-type{font-weight:400;}}
+/* Keep headings and their accent in the same visual language as Install and Donation. */
+.page-faq .document h1::after,.page-support .document h1::after{content:'';position:absolute;width:.48em;height:.36em;top:.025em;right:-.51em;border:0;background:url('assets/title-rays.svg') center/contain no-repeat;pointer-events:none;}
+.page-faq .document h1,.page-support .document h1{margin-top:30px;margin-bottom:16px;}
+.page-faq .document .page-subtitle,.page-support .document .page-subtitle{margin-bottom:32px;}
+@media(max-width:760px){
+ .page-faq .document,.page-support .document{padding-top:16px;}
+ .page-faq .document h1,.page-support .document h1{font-size:clamp(48px,18vw,76px);margin:12px 0 12px;}
+ .page-support .document h1{font-size:clamp(43px,16vw,70px);}
+ .page-faq .document .page-subtitle,.page-support .document .page-subtitle{margin-bottom:24px;font-size:clamp(19px,6.15vw,24px);}
+ .mobile-nav .menu-row,.mobile-nav .menu-section>summary{min-height:89px;}
+ .mobile-nav .menu-row .menu-arrow,.mobile-nav .menu-section>summary .menu-expand{background:#ff21b0;flex:0 0 44px;width:44px;height:44px;}
+ .mobile-nav .menu-arrow::after,.mobile-nav .menu-expand::after{inset:4px;border:0;clip-path:none;background:url('assets/menu-arrow.svg') center/contain no-repeat;}
+ .mobile-nav .menu-section[open] .menu-expand::after{transform:rotate(90deg);}
+ .mobile-nav .menu-row,.mobile-nav .menu-section>summary a,.mobile-nav .menu-section li a{color:var(--text);}
+ .mobile-nav a[aria-current="page"],.mobile-nav a[aria-current="location"]{color:#ff21b0!important;}
+ .mobile-nav .menu-section li:has(a[aria-current="location"])::marker{color:#ff21b0;}
+}

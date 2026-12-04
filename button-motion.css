@@ -1,0 +1,28 @@
+/* Build 07: independently moving decorative strokes; the original arrow is stationary. */
+.trace-button::after{content:none!important;animation:none!important}
+.trace-button .jump-strokes{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:5}
+.trace-button .jump-ray{transform-box:fill-box;transform-origin:center;--dx:10px;--dy:-13px;--delay:0ms}
+.graphic-download .jump-ray{--dx:14px;--dy:-18px}
+.jump-ray-2{--delay:65ms!important}.jump-ray-3{--delay:130ms!important}
+.trace-button .jump-ray-4,.trace-button .jump-ray-5,.trace-button .jump-ray-6{--dx:-10px;--dy:13px}
+.graphic-download .jump-ray-4,.graphic-download .jump-ray-5,.graphic-download .jump-ray-6{--dx:-14px;--dy:18px}
+.jump-ray-5{--delay:65ms!important}.jump-ray-6{--delay:130ms!important}
+.trace-button:is(:hover,:focus-visible) .jump-ray{animation:stroke-jump 520ms cubic-bezier(.2,.75,.2,1) var(--delay) infinite}
+@keyframes stroke-jump{0%,100%{transform:translate(0,0)}48%{transform:translate(var(--dx),var(--dy))}}
+@media(prefers-reduced-motion:reduce){.trace-button:is(:hover,:focus-visible) .jump-ray{animation:none}}
+/* Original floor is now independent of the centered installation artwork. */
+.page-install .install-scene{overflow:visible}
+@media(min-width:761px){
+ .page-install .install-desktop-art::before{content:'';position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:var(--grid-viewport,100%);height:38.9%;background:url('assets/install-grid-full.webp') center bottom/100% 100% no-repeat;z-index:-1;pointer-events:none}
+ .page-install .install-scene>.retro-grid{display:none}
+ .graphic-download.trace-button{position:absolute}
+}
+@media(max-width:760px){
+ .page-install .install-scene{overflow:hidden}
+ .page-install .install-scene>.retro-grid{width:100%;height:165px;background-image:url('assets/install-grid-full.webp');opacity:1}
+ .graphic-download.trace-button{position:relative}
+}
+
+/* Full connected stroke shapes; the last left-hand ray may extend past the old raster crop. */
+.graphic-play .jump-strokes{overflow:visible!important}
+.graphic-play .jump-ray{stroke:none;fill:#f0f0f7;transform-box:fill-box;transform-origin:center}

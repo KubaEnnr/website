@@ -1,0 +1,106 @@
+/* Build 09: mobile artwork and persistent navigation. Desktop remains unchanged. */
+.brand-picture{display:inline-flex;flex:none;align-items:center}
+.mobile-hero-composition,.mobile-install-art,.mobile-art-status{display:none}
+@media(max-width:760px){
+ :root{--mobile-header-height:80px}
+ html{scroll-padding-top:calc(var(--mobile-header-height) + 12px)}
+ .site-header,.site-header:has(.subnav){position:sticky;top:0;z-index:100;background:var(--bg);height:var(--mobile-header-height)}
+ .site-header .header-inner,.site-header:has(.subnav) .header-inner{height:100%;padding:0 16px}
+ .brand{gap:9px;font-size:34px}
+ .brand .brand-face{display:block;width:43px;height:auto;object-fit:contain}
+ .mobile-nav>nav{top:var(--mobile-header-height);max-height:calc(100dvh - var(--mobile-header-height));overscroll-behavior:contain}
+ .mobile-nav[open]>nav{z-index:101}.mobile-nav[open]>summary{z-index:102}
+ .skip:focus{z-index:110}
+ .hero{isolation:isolate;overflow:hidden;padding-top:30px}
+ .hero h1{z-index:3;position:relative}
+ .hero-art{width:100%;max-width:480px;aspect-ratio:390/520;overflow:visible;margin:20px auto 0;isolation:auto;z-index:0}
+ .hero-art .mobile-hero-composition{display:block;position:absolute;top:-39.4%;left:0;width:100%;height:auto;max-width:none;pointer-events:none;z-index:0}
+ .hero-art .hero-composition,.hero-art .glow,.hero-art .tag,.hero-art .hero-phone-real,.hero-art .hero-retro{display:none!important}
+ .graphic-download.trace-button{z-index:3;width:min(92%,440px);margin-top:0;margin-bottom:16px}
+ .hero-description{z-index:3;position:relative}
+ .page-install .install-scene{margin:12px -16px 48px;padding:0;overflow:hidden}
+ .page-install .install-scene>.install-window,.page-install .install-scene>.retro-grid{display:none!important}
+ .mobile-install-art{display:block;position:relative;width:100%;max-width:550px;margin:auto;isolation:isolate}
+ .mobile-install-art>img{display:block;width:100%;height:auto}
+ .mobile-install-art .mobile-art-play{position:absolute;left:6.15385%;top:33.4365%;width:87.6923%;height:17.4923%;min-width:0;margin:0;padding:0;border:0;outline:0;background:transparent;box-shadow:none;display:block;cursor:not-allowed;overflow:visible;z-index:2}
+ .mobile-art-play:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+ .mobile-art-play .jump-ray{--dx:5px;--dy:-6px}
+ .mobile-art-play .jump-ray-4,.mobile-art-play .jump-ray-5,.mobile-art-play .jump-ray-6{--dx:-5px;--dy:6px}
+ .mobile-art-store{position:absolute;left:14.1%;width:71.8%;height:5.25%;background:none;border:0;padding:0;cursor:not-allowed}
+ .mobile-art-fdroid{top:56.2%}.mobile-art-accrescent{top:62.4%}.mobile-art-aurora{top:68.7%}
+ .mobile-art-status{display:block;text-align:center;font-size:13px!important;color:#a5a5b4;margin:0 16px!important}
+ .site-footer{min-height:60px;padding:0 16px;border-top:2px solid var(--pink)}
+ .site-footer nav{width:100%;display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:nowrap;font-size:clamp(11px,3.8vw,16px);font-weight:700;line-height:1;white-space:nowrap}
+ .site-footer nav a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+ .site-footer .github-mark{width:18px;height:18px}
+ .site-footer nav>span{font-size:.8em}
+ .document{overflow-wrap:anywhere}
+}
+@media(max-width:350px){.site-footer{padding:0 10px}.site-footer nav{font-size:11px;gap:3px}.brand{font-size:30px}.brand .brand-face{width:38px}}
+
+/* Mobile device feedback: fixed number badges and enlarged installation panel. */
+@media(max-width:760px){
+ .document .reference-toc a{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start;gap:12px;line-height:1.35;overflow-wrap:normal;word-break:normal}
+ .document .reference-toc .toc-number,.document .reference-toc a:first-of-type .toc-number{display:grid;place-items:center;width:30px;height:30px;min-width:30px;padding:0;white-space:nowrap;overflow-wrap:normal;word-break:normal;line-height:1;font-variant-numeric:tabular-nums}
+ .document .reference-toc a:first-of-type .toc-number{background:var(--lime);color:var(--bg);font-weight:700}
+ .document .reference-toc a:first-of-type{font-weight:700}
+ .page-install .document .page-subtitle{margin-bottom:0;font-size:clamp(19px,6.15vw,24px)}
+ .page-install .install-scene{margin-top:0}
+ .mobile-install-art .mobile-art-play{top:19.32515%;height:17.33129%}
+ .mobile-install-art .mobile-art-store{left:14.1%;width:71.8%;height:8.28%;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border:2px solid var(--text);background:var(--bg);color:var(--text);font:700 clamp(15px,4.6vw,22px)/1 var(--body);text-align:left;opacity:1;z-index:3}
+ .mobile-art-store span{color:var(--lime);font-size:1.3em}
+ .mobile-art-fdroid{top:43.25%}.mobile-art-accrescent{top:53.6%}.mobile-art-aurora{top:64.0%}
+}
+
+/* Build 10: mobile BACK control, matching the 390px reference. */
+@media (max-width:760px){
+ .back-control,.back-control.at-bottom{
+   right:0!important;
+   bottom:76px!important;
+   top:auto!important;
+   transform:none!important;
+   box-sizing:border-box;
+   width:auto;
+   min-width:31px;
+   height:30px;
+   padding:0 6px;
+   gap:0;
+   font-size:16px;
+   line-height:1;
+ }
+ .back-control svg{width:18px;height:18px;flex:0 0 18px}
+ .back-control svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:miter}
+ .back-control:is(:hover,:focus-visible,.at-bottom){gap:5px;padding:0 6px}
+ .back-control:is(:hover,:focus-visible,.at-bottom) .back-label{max-width:60px}
+}
+@media (max-width:760px) and (hover:none){
+ .back-control:hover:not(.at-bottom):not(:focus-visible){gap:0;padding:0 6px}
+ .back-control:hover:not(.at-bottom):not(:focus-visible) .back-label{max-width:0;opacity:0}
+}
+
+/* Build 11: high-density mobile assets and consistent store arrows. */
+@media(max-width:760px){
+ .hero-art .mobile-hero-composition{image-rendering:auto;}
+ .mobile-install-art>img{image-rendering:auto;}
+ .mobile-install-art .mobile-art-play{left:0;top:18.29328%;width:100%;height:26.34910%;}
+ .mobile-install-art .mobile-art-store{left:14.81%;width:71.88%;height:10.28465%;padding:0 13px;}
+ .mobile-art-fdroid{top:48.55225%;}
+ .mobile-art-accrescent{top:59.94187%;}
+ .mobile-art-aurora{top:71.41648%;}
+ .mobile-art-store span{display:block;flex:0 0 14px;width:14px;height:14px;font-size:0;line-height:0;background:var(--lime);clip-path:polygon(0 0,53% 0,100% 50%,53% 100%,0 100%);}
+}
+
+/* Build 12: the HD mobile artwork already contains the final store buttons.
+   Keep only transparent, accessible hit areas, aligned with the artwork. */
+@media(max-width:760px){
+ .mobile-install-art .mobile-art-store{position:absolute;left:14.87%;width:71.80%;height:10.25%;display:block;min-width:0;min-height:0;margin:0;padding:0;border:0!important;background:transparent!important;box-shadow:none!important;color:transparent;opacity:1;z-index:3;}
+ .mobile-install-art .mobile-art-store::before,.mobile-install-art .mobile-art-store::after{content:none!important;display:none!important;}
+ .mobile-install-art .mobile-art-store span{display:none!important;}
+ .mobile-install-art .mobile-art-fdroid{top:48.65%;}
+ .mobile-install-art .mobile-art-accrescent{top:59.94%;}
+ .mobile-install-art .mobile-art-aurora{top:71.37%;}
+}
+
+/* Build 13: keep Install TOC native collapsible; match green outlines. */
+.page-install details.toc-wrap.secondary-toc{border-color:var(--lime);}
+.page-install details.toc-wrap.secondary-toc[open] > .toc{border-top-color:var(--lime);}

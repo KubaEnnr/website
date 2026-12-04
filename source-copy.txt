@@ -1,0 +1,397 @@
+﻿Homepage
+SNGGLE: The Secure app for transaction signing, managing phase phrases and passwords. Built for the highest security
+threat model. Open source and Audited,
+
+
+ Transaction Signer
+
+Own your hardware – Supply chain attack-safe.
+Offline – Hackers can’t reach you.
+Open source – secure and verifiable.
+
+ 
+Password Manager
+
+Offline secret vault.
+Airplane mode friendly.
+Created by Passionate cryptographers
+
+
+Securtiy  
+
+Audited and open-source
+Built to meet the highest security standards
+Constantly reviewed code to find vulnerabilities
+Open source code lets users verify the code's credibility.
+ 
+
+Privacy
+
+Guaranteed discretion.
+No data is collected. 
+App requires no Wi-fi to function 
+
+
+
+
+
+
+
+How signing works
+1. Prepare online. Create a supported transaction in your online wallet.
+2. Review offline. Scan its request with SNGGLE and check the details on the signing device.
+3. Sign locally. Approve the request and produce the signature.
+4. Broadcast online. Return the signature to the online wallet, which submits the transaction to the network.
+Offline signing reduces exposure to network-facing software. It cannot make a harmful transaction safe or compensate for a compromised signing device.
+Install
+
+
+
+What you need
+* An Android device that meets the requirements of your chosen build, with a working camera for QR exchange.
+* A separate online device with a wallet that supports the required account and signing-request formats.
+* A private place to create and record recovery information.
+* A backup plan for wallet recovery information and any other secrets you store.
+These instructions cover Android. Use other platforms only when SNGGLE provides a corresponding build and setup guide.
+Prepare your signing device
+Use a device with a trusted operating system and current security updates. Complete the required installation and update steps before creating important secrets.
+For an offline signing setup, disconnect the device from networks and keep Wi-Fi, Bluetooth, and cellular connectivity disabled. Check the radios individually: airplane mode can leave Wi-Fi or Bluetooth enabled, depending on the device and its settings.
+Keep the device dedicated to this role. Installing an offline-capable app does not isolate the rest of the operating system or remove risks from other applications.
+Install and verify
+Obtain a project-published package through an official SNGGLE link and follow the verification instructions accompanying that release. If Android asks you to allow installation from a particular source, enable that permission only for the installation you intend to perform.
+Keep track of the application version and where you obtained it. Build instructions explain how to compile the code; they do not by themselves establish that a downloaded package matches that code.
+Start with disposable credentials and a fresh testnet wallet while learning the workflow. Never use a recovery phrase copied from a manual, screenshot, repository or demonstration.
+Updates
+Review release information before updating. Protect your recovery information and verify the recovery procedure before replacing software, resetting the device or changing its operating system. Use the update method documented for your version and recheck your offline configuration afterwards.
+
+
+Support
+
+
+
+Set up application access
+Follow the setup flow to create the application's access credentials and master-key recovery information. Record recovery material privately, label its purpose clearly and check it before continuing.
+The application master key protects SNGGLE's stored data. A wallet recovery phrase derives blockchain accounts. They are separate secrets and must not be treated as interchangeable backups.
+Create or restore a wallet vault
+Create a new vault to generate a new wallet recovery phrase, or restore a vault using a phrase that you already control.
+For a new vault, record the words in the exact order shown and complete the app's verification step. Keep the backup away from cameras, screen recording, shared documents and cloud-synchronised notes.
+If you restore an existing phrase, enter it only into the trusted signing device. Importing a phrase that has already been exposed on an online device does not undo that exposure.
+The current development version does not provide an input for an additional BIP39 passphrase. Phrase-only restoration will not reproduce accounts that require a non-empty BIP39 passphrase.
+Add a network and account
+Select a supported network and create the account you intend to use. The current application templates focus on Ethereum and Solana. Keep a record of the network, account index and derivation settings needed to reproduce the address.
+When restoring an account, compare the resulting address with a known address from your own records. A valid recovery phrase can produce many different accounts; seeing a different address does not necessarily mean the phrase is wrong.
+Pair an online wallet
+Use SNGGLE's account-connection flow to display the public account information required by a compatible online wallet. Import that information through the wallet's supported QR or hardware-account connection flow.
+Pairing uses public information. It should not require entering the SNGGLE wallet's recovery phrase or private key into a browser, website or online wallet.
+Public keys and extended public keys can reveal account relationships and activity. Share them only with tools you intend to use.
+Make a first test transaction
+Use a newly generated test wallet and a supported test network, such as Ethereum Sepolia, where supported by the selected wallet and build. Sepolia ETH is intended for testing and is separate from mainnet ETH. Never reuse a recovery phrase that protects real assets for a demonstration or test wallet.
+1. Prepare a simple transfer in the online wallet using the paired account.
+2. Display the unsigned signing request as a QR code.
+3. Scan it with SNGGLE.
+4. Check the account, destination, amount, fees and other details the signing device displays. Confirm the intended network in the online wallet.
+5. Approve only when the information is sufficient to understand what you are authorising.
+6. Display the response QR code and scan it with the online wallet.
+7. Submit the transaction online and check its status there.
+If the signer cannot show enough information to verify a request, stop. A successful scan or signature does not establish that a transaction is safe.
+Using MetaMask or Solflare
+SNGGLE's QR workflows involving MetaMask for Ethereum and Solflare. Solana support depends on the exact wallet version, platform, account format, and request type.
+Follow the guide for that combination. Browser-extension and mobile-app menus can differ, and shared QR formats do not imply support for every operation or official endorsement by another wallet provider.
+Signed does not mean confirmed
+SNGGLE can keep a local record of signing activity. An offline record is not proof that a transaction was broadcast, accepted or confirmed on the blockchain. Use the online wallet or an appropriate block explorer to check network status.
+Troubleshooting
+A QR code will not scan. Check camera permission, focus, screen brightness and whether the request format is supported. For an animated QR code, keep the complete image visible until collection finishes.
+The account address is different. Check the recovery phrase, network, derivation settings and account index. Do not try random settings with important funds or disclose your phrase to someone offering help.
+A signing request is rejected. Check that the selected account and requested operation are supported. Do not work around the error by importing your private key into the online wallet.
+A signature was returned but no transaction appears. Check submission, fees and status on the online side. Signing and broadcasting are separate steps.
+
+
+About SNGGLE
+SNGGLE is a first-of-its-kind hardware security & communication system. It is an entirely offline mobile application designed with one primary purpose: to keep all your secrets safe.
+Whether it's a password, a document, a private photo, a 2FA code, a private key carrying unfathomable wealth, or an utmost private conversation, SNGGLE is by your side to protect your digital life.
+SNGGLE is fully open-source. You can review the code and follow our development on GitHub: https://github.com/snggle/snggle
+How SNGGLE Organizes Your Data
+To give you complete control and flexibility over your digital assets, SNGGLE organizes your information into a clear, folder-like structure:
+* Vaults: A Vault is the master container for your blockchain assets. It securely holds your secret recovery phrase (mnemonic). From a single Vault, you can manage multiple networks and wallets.
+* Networks: Because different blockchains (like Ethereum or Solana) operate on different standards, SNGGLE uses "Networks" to ensure your keys and addresses are generated correctly. It is designed to be highly compatible with external hardware wallets (like Ledger) and custom derivation paths.
+* Wallets: Inside your networks, you can generate individual Wallets. Each wallet securely holds its own private key, derived from the parent Vault.
+* Groups (Folders): You can organize your vaults, wallets, and networks into custom Groups, keeping your interface clean and tailored to your needs.
+* Transaction History: SNGGLE keeps a secure, local log of the transactions you sign (such as amounts, sender/recipient addresses, and timestamps for networks like Ethereum and Solana) so you always have an offline record of your activity.
+Uncompromising Local Security
+SNGGLE is designed with a zero-trust, offline-first architecture. Your data never leaves your device.
+* Device-Level Master Security: SNGGLE utilizes your phone's native, hardware-backed secure storage (such as Android Keystore or Apple Keychain) to lock away the application's Master Key.
+* AES File Encryption: Highly sensitive data - such as your recovery phrases (mnemonics) and private keys - are treated as "Secrets." These are strongly encrypted using AES before they are ever saved to your phone's internal storage.
+* Granular Password Protection: For added peace of mind, SNGGLE allows you to set custom passwords on individual Vaults, Wallets, or Groups. Even if someone accesses your app, they cannot access your encrypted elements without your specific passwords.
+* Separation of Data: SNGGLE intentionally separates your standard data (like wallet names and folder structures) from your highly sensitive secrets (like private keys). This ensures your app runs quickly while keeping your critical data locked in an encrypted state until the exact moment you need it.
+Coming Soon: The "Secrets" Module
+While SNGGLE currently focuses on protecting cryptocurrency wallets and private keys, the platform is expanding. In future updates, the "Secrets" feature will allow you to securely store everyday sensitive information completely offline, including:
+* Website Logins & Passwords
+* Secure Notes
+* Private Documents and Photos
+* Digital Identities and 2FA Codes
+SNGGLE is designed to put absolute ownership and privacy back into your hands.
+
+Secure Air-Gapped Communication (QR Transfer)
+SNGGLE utilizes advanced QR code technology to enable completely offline, "air-gapped" communication with popular online wallets like MetaMask and Solflare. This ensures your private keys never touch an internet-connected device.
+How QR Transfer Works
+When you want to sign a transaction or connect your wallet to a dApp, SNGGLE uses Uniform Resource (UR) and CBOR encoding.
+Instead of relying on a Bluetooth, USB, or WiFi connection (which can be intercepted or hacked), the data is translated into a secure, self-contained language and displayed as a QR code or a series of animated QR codes.
+1. The Request: When you initiate a transaction on your computer (e.g., sending ETH via MetaMask), the browser extension generates an unsigned transaction and displays it as a QR code on your screen.
+2. The Scan: You use your SNGGLE app (which remains offline) to scan this QR code. SNGGLE decodes the data, allowing you to review the exact details of the transaction (amount, recipient, network) safely on your phone.
+3. The Signature: Once you approve, SNGGLE uses your encrypted private key to sign the transaction. It then generates a new QR code containing the cryptographic proof (the signature).
+4. The Broadcast: You use your computer's webcam to scan SNGGLE's signed QR code back into MetaMask. MetaMask then broadcasts the transaction to the blockchain.
+At no point does your private key leave your SNGGLE device.
+Supported Blockchain Operations
+Because different blockchains require different data structures, SNGGLE supports standardized UR message formats for seamless compatibility:
+1. Importing & Exporting Keys (Crypto HD Key & Multi-Accounts)
+SNGGLE supports standard formats for securely transferring wallet information:
+* Crypto HD Key: Used to export individual wallet addresses and public keys.
+* Crypto Multi-Accounts: Specifically optimized for networks like Solana, this allows SNGGLE to expose multiple public keys to a software wallet (like Solflare) at once, so it can generate the correct addresses without ever exposing the private keys.
+2. Ethereum (ETH, ERC-20, Smart Contracts)
+SNGGLE is fully compatible with Ethereum and EVM networks (like Arbitrum, Optimism, Polygon, etc.):
+* Sign Request: SNGGLE can read transaction data from MetaMask, including standard ETH transfers, ERC-20 token swaps, and complex smart contract interactions. It can also read "Personal Message" requests (often used to sign into dApps like OpenSea without spending gas fees).
+* Signature: Once approved, SNGGLE securely passes the signed transaction back to the online wallet.
+3. Solana (SOL, SPL Tokens)
+SNGGLE natively supports the high-speed Solana network:
+* Sign Request: SNGGLE can read and decode Solana transactions, including standard SOL transfers and SPL token transactions requested by wallets like Solflare.
+* Signature: SNGGLE passes the Solana-compatible cryptographic signature back to the online wallet to complete the transaction.
+Why Animated QR Codes?
+Sometimes, the data required for a transaction (like a complex smart contract interaction or a multi-account wallet export) is too large to fit into a single QR code.
+When this happens, SNGGLE automatically splits the data into fragments (using Multipart Uniform Resource or "MUR" encoding) and displays them as a rapidly animating sequence of QR codes. Your device's camera can read these animated codes in any order, instantly reassembling them into the full, secure message.
+
+SNGGLE Password Manager: Maximum Security, Zero Cloud Risk
+SNGGLE takes a fundamentally different approach to password management. Most popular password managers store your data in the cloud. While convenient, this creates a massive honeypot for hackers, leading to catastrophic data breaches where millions of user vaults are compromised at once.
+SNGGLE is designed to make provider-side data breaches structurally impossible.
+We offer an offline, self-custody password manager. Your data is stored only on your device. By eliminating the cloud, we eliminate the single biggest point of failure in modern password management.
+Who is SNGGLE For?
+SNGGLE is not for everyone. It is built specifically for users who prioritize absolute security and privacy over convenience. SNGGLE is the perfect fit if you:
+* Prefer offline, self-custody solutions over cloud-based services.
+* Have zero trust in external providers storing your critical passwords.
+* Have experienced a data breach in the past.
+* Operate in environments with restricted or monitored internet access.
+* Want to store high-value secrets (like banking logins or crypto wallet keys) entirely offline.
+Features of the SNGGLE Password Manager
+1. 100% Offline Vault
+Your passwords, notes, and 2FA codes never leave your device. SNGGLE does not sync your data to our servers, meaning there is no central database for hackers to attack.
+2. QR Code Login Transfers
+How do you use an offline password manager on your computer? SNGGLE allows you to securely transfer individual login credentials to your PC without connecting the devices via the internet, Bluetooth, or cables.
+* Simply open the login entry on your SNGGLE app.
+* SNGGLE generates an encrypted QR code containing only that specific login.
+* Scan the QR code with your computer to autofill the password.
+3. Complete Organizational Freedom
+Unlike many password managers that force your entries into rigid categories, SNGGLE gives you total control over your vault. You can create custom groups, freely drag and drop entries, and organize your digital life exactly how you see fit.
+4. SIP-2 Secure Password Generator
+SNGGLE features a built-in password generator that follows the Snggle Improvement Proposal 2 (SIP-2) standard, designed to meet strict security requirements (providing at least 112 bits of entropy) while maximizing compatibility with restrictive websites.
+* SIP-2 passwords are automatically designed to avoid confusing characters (like 'O' and '0').
+* They utilize a specific character set that is accepted by almost all major services.
+* They include a built-in checksum, acting as a "watermark" so you instantly know the password is cryptographically secure.
+5. Built-in 2FA / TOTP Authenticator
+SNGGLE can replace apps like Google Authenticator. You can store your Time-based One-Time Passwords (TOTP) directly alongside your login credentials, keeping all your authentication data in one secure, offline vault.
+6. Android Autofill Integration
+For a seamless mobile experience, SNGGLE integrates natively with the Android Autofill framework. Once enabled in your device settings, SNGGLE can securely inject your saved passwords directly into the login screens of your favorite Android apps.
+Why Choose Offline Over Convenience?
+We understand that an offline password manager requires a slight shift in habits. You are responsible for your own backups, and you must use our QR transfer system to log in on your computer.
+However, studies show that while users say they don't trust cloud password managers, they continue to use them simply for convenience—right up until the next major data breach occurs.
+SNGGLE is for users who refuse to make that compromise. We trade a small amount of convenience for absolute, mathematical certainty that your passwords cannot be stolen from a vendor's server.
+
+Supported Networks & Wallet Compatibility
+SNGGLE is designed to be a universal, offline vault for your digital assets. We don't just support multiple blockchains; we provide the granular customization needed to ensure your SNGGLE vault is fully compatible with any other major hardware or software wallet on the market (such as Ledger, Trezor, MetaMask, Phantom, and more).
+Why Do We Allow Custom Derivation Paths?
+You might notice that SNGGLE allows you to customize your wallet's "Derivation Path." For most users, the default settings work perfectly. However, different wallet providers sometimes use slightly different mathematical paths to generate your addresses from your recovery phrase.
+By allowing custom derivation paths, SNGGLE guarantees that if you are migrating from an older or non-standard wallet, you will always be able to recover and access your exact addresses and funds.
+Here is a breakdown of the networks supported by SNGGLE and how you can use them:
+Bitcoin (BTC) & Testnet
+SNGGLE fully supports the Bitcoin network, including custom setups for users who need access to older wallet formats.
+* Supported Address Types:
+   * Legacy (P2PKH): Addresses starting with 1 (e.g., 12CUuS1w48dmLqug3sQeZGXhM6ziyLdDFR)
+   * SegWit (P2SH): Addresses starting with 3 (e.g., 38BaaMYeUR32tptWPcfLiuZwdkq1iHy7mW)
+   * Native SegWit (P2WPKH): Modern, low-fee addresses starting with bc1 (e.g., bc1quxjugvagpv4kz5hdkh7x0qklarw5akdk2sg0wp)
+* Compatibility: Fully supports standard BIP44, BIP49, and BIP84 derivation paths, meaning you can easily import Bitcoin wallets from virtually any other provider.
+Ethereum (ETH) & EVM Networks
+Because SNGGLE supports the Ethereum standard, your Ethereum wallet in SNGGLE automatically grants you access to the entire ecosystem of EVM (Ethereum Virtual Machine) compatible chains.
+* Supported Networks: Ethereum, Polygon, Base, Optimism, Cronos, BNB Chain, and more.
+* Address Format: Standard Ethereum addresses starting with 0x (e.g., 0x50e10257924889818aA729c6EDfa02524b32Edb9).
+* Compatibility: Uses the standard Ethereum derivation path (m/44'/60'/...), ensuring seamless integration with extensions like MetaMask via our QR Transfer feature.
+Cosmos Ecosystem (ATOM)
+The Cosmos network is an "Internet of Blockchains." SNGGLE supports Cosmos and allows you to customize your address prefixes to interact with different chains within the ecosystem.
+* Supported Networks: Cosmos, KIRA, Terra, IrisNet, and more.
+* Address Format: Bech32 format. SNGGLE allows you to customize the Human-Readable Part (HRP) of the address so it matches the specific network you are using.
+   * Cosmos Example: cosmos143q8vxpvuykt9pq...
+   * KIRA Example: kira143q8vxpvuykt9pq...
+Polkadot (DOT) & Substrate Networks
+Polkadot and its sister networks use a highly flexible architecture. SNGGLE supports this by offering fully customizable derivation paths and address formats.
+* Supported Networks: Polkadot, Kusama, Acala, Moonbeam, and other Substrate-based chains.
+* Address Format: SS58 format. SNGGLE handles the complex address generation behind the scenes, whether you need a standard Polkadot address (e.g., 15PbJs4DKpM...) or a Kusama address (e.g., Gxupr926Q...).
+* Derivation Paths: Fully customizable (e.g., /Alice//Work///Password) to match the unique account generation style used by the Polkadot ecosystem.
+Solana (SOL)
+SNGGLE provides robust, offline security for the high-speed Solana network.
+* Supported Networks: Solana
+* Address Format: Standard Base58 public key format (e.g., 9hhbpdfqH2xaNhr4Lrd6JsAsmhsMJoou6aTv9K7MC7G6).
+* Compatibility: Because wallets like Phantom and Solflare sometimes use different lengths for their derivation paths (2, 3, or 4 elements long), SNGGLE allows you to easily customize this path during setup. This ensures you can seamlessly recover and use your existing Solana accounts.
+Customizing Your Secret Recovery Phrase (Mnemonic)
+When you create a new Vault in SNGGLE, you have the option to generate a Secret Recovery Phrase (mnemonic). Your recovery phrase is the master key to all your blockchain assets.
+While the industry standard for most wallets is 12 or 24 words, SNGGLE gives you full control. You can choose to generate or import recovery phrases in lengths of 12, 15, 18, 21, or 24 words.
+⚠️ Important: Compatibility Warnings
+While SNGGLE supports all BIP39 mnemonic lengths, not all external hardware or software wallets do. If you ever need to restore your SNGGLE vault into a third-party wallet (such as if you lose your phone), the length of your phrase will determine which wallets you can use.
+If you select a custom length (like 15 or 21 words), SNGGLE will display a warning dialog to remind you of these compatibility limits.
+External Wallet Compatibility Guide
+To help you choose the right length for your new Vault, here is a breakdown of what popular third-party wallets currently support if you ever need to import your SNGGLE phrase into them:
+* 12-Word & 24-Word Phrases (Recommended for Maximum Compatibility): These are the most universally accepted formats. They can be imported into almost every major wallet, including MetaMask, Trezor, Ledger, Solflare, and Phantom. (Note: MetaMask, Solflare, and Phantom typically generate 12-word phrases by default, while Ledger generates 24-word phrases).
+* 18-Word Phrases: Supported by MetaMask, Trezor, and Ledger. (Cannot be imported into Solflare or Phantom).
+* 15-Word & 21-Word Phrases: Supported by MetaMask only. Hardware wallets (Trezor/Ledger) and Solana-native wallets (Solflare/Phantom) currently do not support importing phrases of these lengths.
+The Bottom Line: If you want absolute peace of mind that your recovery phrase can be restored anywhere, at any time, we recommend sticking to the standard 12 or 24 words. If you choose 15, 18, or 21 words, just be sure to keep the compatibility limits of other providers in mind!
+
+Customizing Your Secret Recovery Phrase (Mnemonic)
+When you create a new Vault in SNGGLE, you have the option to generate a Secret Recovery Phrase (mnemonic). Your recovery phrase is the master key to all your blockchain assets.
+While the industry standard for most wallets is 12 or 24 words, SNGGLE gives you full control. You can choose to generate or import recovery phrases in lengths of 12, 15, 18, 21, or 24 words.
+⚠️ Important: Compatibility Warnings
+While SNGGLE supports all BIP39 mnemonic lengths, not all external hardware or software wallets do. If you ever need to restore your SNGGLE vault into a third-party wallet (such as if you lose your phone), the length of your phrase will determine which wallets you can use.
+If you select a custom length (like 15 or 21 words), SNGGLE will display a warning dialog to remind you of these compatibility limits.How SNGGLE Manages Your Keys (Under the Hood)
+SNGGLE uses industry-standard cryptographic methods to ensure your digital assets are secure, recoverable, and fully compatible with the broader Web3 ecosystem. While you don't need to be a cryptography expert to use the app, understanding the basics of how your wallet is generated can give you confidence in your security.
+Here is a simplified look at the cryptographic processes powering your SNGGLE Vault.
+1. The Master Key: Your Secret Recovery Phrase (Mnemonic)
+The foundation of your entire SNGGLE Vault is your Secret Recovery Phrase, also known as a mnemonic (following the BIP-39 standard).
+When you create a new Vault, SNGGLE generates a sequence of completely random, high-entropy data. Because raw data (like 01101001 0110111...) is impossible for a human to memorize or write down accurately, SNGGLE translates this raw data into a sequence of easily readable words (e.g., goat, latin, romance, crucial...).
+Why it matters: This single phrase acts as the "DNA" for your entire Vault. Every single network, wallet, private key, and address you generate inside SNGGLE is mathematically derived from this one phrase. As long as you have these words safely backed up, you can recover everything.
+2. Derivation Paths: Organizing Your Wallets
+How does one recovery phrase create completely different wallets for Bitcoin, Ethereum, and Solana? The answer is Derivation Paths (BIP-32).
+Think of your recovery phrase as a massive, secure building, and the derivation path as a set of directions to specific rooms.
+* To find your Ethereum keys, the app follows the path: m/44'/60'/0'/0/0
+* To find your Cosmos keys, the app follows the path: m/44'/118'/0'/0/0
+Why it matters: Because these paths are standardized across the blockchain industry, your SNGGLE Vault is universally compatible. If you ever need to migrate from SNGGLE to a hardware wallet like a Ledger or Trezor, your addresses and funds will appear exactly where you expect them to. (SNGGLE also supports custom derivation paths, including the unique formats used by the Polkadot ecosystem).
+3. Private Keys & Public Keys
+Once the app follows the derivation path to a specific "room," it generates a Private Key.
+* The Private Key: This is the ultimate secret for that specific wallet. It is what actually authorizes transactions and proves ownership. SNGGLE encrypts these keys heavily and never exposes them to the internet.
+* The Public Key: Using advanced mathematics (like the Secp256k1 or Ed25519 curves), SNGGLE derives a Public Key from your Private Key. This operation works in one direction only: it is impossible for anyone to guess your Private Key just by looking at your Public Key.
+4. Address Encoders: Making Keys Readable
+Raw public keys are long and unwieldy. To make them easier to use, SNGGLE passes the public key through an Address Encoder.
+Each blockchain network has its own unique rules for what an address should look like:
+* Ethereum hashes the key to create addresses starting with 0x.
+* Bitcoin uses formats like Base58 or Bech32 to create addresses starting with 1, 3, or bc1.
+* Solana encodes the key using Base58.
+Why it matters: SNGGLE handles all of this automatically. When you select a network, SNGGLE applies the correct encoding so you get a perfectly formatted, ready-to-use address for receiving funds.
+5. Transaction Signing
+When you want to send cryptocurrency or interact with a decentralized app (dApp), you need to prove you own the wallet. SNGGLE does this by Signing Transactions.
+Whether you are signing an EIP-1559 transaction on Ethereum, a V0 transaction on Solana, or a standard Cosmos message, SNGGLE uses your encrypted Private Key to generate a unique digital signature.
+Why it matters: Because SNGGLE is an offline, air-gapped application, this signature generation happens entirely on your phone. You then transfer the signed proof (via QR code) back to your computer to broadcast to the network. Your private key is never transmitted, ensuring your funds remain safe from online hackers.
+6. Identicons: Visual Address Verification
+To help protect you from phishing attacks and copy-paste errors, SNGGLE uses Identicons. These are unique, automatically generated images derived directly from your wallet's address (using formats like Blockies for Ethereum or Jdenticon for other networks).
+Why it matters: Because Identicons are mathematically tied to the address, you can quickly glance at the colored pattern to visually confirm you are interacting with the correct wallet, reducing the risk of sending funds to the wrong place.
+External Wallet Compatibility Guide
+To help you choose the right length for your new Vault, here is a breakdown of what popular third-party wallets currently support if you ever need to import your SNGGLE phrase into them:
+* 12-Word & 24-Word Phrases (Recommended for Maximum Compatibility): These are the most universally accepted formats. They can be imported into almost every major wallet, including MetaMask, Trezor, Ledger, Solflare, and Phantom. (Note: MetaMask, Solflare, and Phantom typically generate 12-word phrases by default, while Ledger generates 24-word phrases).
+* 18-Word Phrases: Supported by MetaMask, Trezor, and Ledger. (Cannot be imported into Solflare or Phantom).
+* 15-Word & 21-Word Phrases: Supported by MetaMask only. Hardware wallets (Trezor/Ledger) and Solana-native wallets (Solflare/Phantom) currently do not support importing phrases of these lengths.
+The Bottom Line: If you want absolute peace of mind that your recovery phrase can be restored anywhere, at any time, we recommend sticking to the standard 12 or 24 words. If you choose 15, 18, or 21 words, just be sure to keep the compatibility limits of other providers in mind!
+
+Donation
+
+Support the project with a direct donation, sponsor development, or explore the proposed SNGGLE Coin funding initiative.
+Donate crypto · Sponsor development · Explore SNGGLE Coin
+
+
+
+
+
+GitHub sponsors
+Prefer to support development by card? Choose a one-time contribution or monthly sponsorship through GitHub Sponsors. Recurring support helps us plan ongoing work and keep making progress.
+
+Cryptocurrencies
+Support independent privacy development with a payment method built around confidentiality and rivacy protections,
+
+Monero XMR
+Privacy by default. 
+
+Bitcoin BTC
+Ethereum ETH
+Solana SOL
+USDC and USDT
+
+
+
+
+
+
+SNGGLE Coin
+Give the community a way to fund the work.
+The freedom of software is under pressure. ID checks, registration requirements, and address leaks restrict developers from reaching users. Community funding gives people a practical way to push back.
+SNGGLE Coin is a community funding initiative for independent privacy software. The goal is to turn support for software freedom into development people can see: maintained code, better documentation, security improvements, and a clear record of how funding is used.
+How the funding model works
+What matters is the funding the project actually receives. The coin is made to have fun; the fees are how the coin sustains the project itself. Buying the coin would not automatically constitute a donation. The community contribution will be reported separately from trading volume or the token’s market value.
+Fund the work. Follow the progress. Verify the code.
+
+
+Security and privacy
+Your secrets belong to you.
+SNGGLE’s purpose is to help you retain control of your keys. Its source code and build instructions are public, giving developers and security researchers something concrete to inspect.
+Confidence should come from understanding how the software works and what has been verified. Your support helps fund the development, testing, documentation, and review needed to strengthen that evidence.
+View the source code
+
+
+What your support makes possible
+* Development and maintenance: features, fixes, dependency updates, and compatibility work.
+* Security work: testing, investigation, remediation, and independent review as funding allows.
+* Clear documentation: installation, recovery, and practical guidance for using SNGGLE.
+* Continuity: time and resources to keep the project moving beyond its first release.
+Other ways to help
+Contribute code, improve documentation, test releases, or share useful feedback. If you discover a vulnerability, use the project’s published security reporting channel when available and keep sensitive details private.
+Privacy needs people willing to build it. Thank you for helping us do the work.
+Contribute on GitHub
+
+
+General
+What is SNGGLE?
+
+
+FAQ
+
+
+
+Frequently Asked Questions
+How SNGGLE approaches secret cryptography with digital signatures, offline transaction signing, and the security limitations of these technologies.
+General
+What is SNGGLE?
+SNGGLE is a security-focused project for managing sensitive information and performing cryptographic operations.
+It includes passwords, private keys, certificates, digital signatures, and communication between offline and online devices.
+The goal is to reduce the attack surface while giving users absolute control over how their secrets are stored and used.
+How is SNGGLE different from a traditional password manager?
+Traditional password managers primarily focus on storing credentials, generating passwords, and making them available when needed.
+SNGGLE's scope extends to cryptographic signing and communication between isolated and network-connected environments.
+
+Storing a private key, using it to sign a transaction, and transmitting a signed transaction each involve different security requirements.n.
+Is SNGGLE a cryptocurrency wallet?
+No, SNGGLE's job is a compartmentalization of wallet operations.
+A wallet may communicate with blockchain nodes, retrieve balances, construct transactions, and broadcast signed transactions.
+SNGGLE signing app performs the authorization step separately from those network-connected functions.
+This separation can reduce the exposure of private keys to network vulnerabilities
+Who should use SNGGLE?
+SNGGLE is intended for people who need greater control over their sensitive data.
+This includes users interested in protecting passwords, private keys, recovery information, and other sensitive data from unnecessary exposure.
+The appropriate configuration depends on the user's threat model. A person protecting ordinary account credentials may have very different requirements from someone protecting high-value cryptocurrency keys.
+Offline transaction signing
+What is offline transaction signing?
+Offline transaction signing is the process of authorizing a transaction on a device that does not need to connect to the internet.
+A separate online device can prepare the transaction and later transmit the resulting signature to the network.
+This allows the private key to remain on the signing device rather than being imported into a network-connected wallet.
+The security benefit comes from separating sensitive cryptographic operations from network-facing activities.
+How does offline transaction signing work?
+A typical offline signing workflow consists of four steps:
+1. Prepare: An online device creates an unsigned transaction.
+2. Transfer: The transaction data is transferred to the offline signing device using a supported communication method, such as a QR code.
+3. Verify and sign: The user reviews the transaction details and authorizes signing on the offline device.
+4. Broadcast: The resulting signature or signed transaction is returned to the online device for submission to the network.
+The signing device does not need to connect to the blockchain to produce a cryptographic signature.
+The supported transaction formats and communication methods depend on the implementation.
+Why separate signing from an internet-connected device?
+An internet-connected device regularly interacts with websites, applications, networks, and potentially untrusted content.
+Each interaction introduces additional attack surface.
+Keeping private keys on a separate offline device can prevent malware on the online device from directly extracting those keys through ordinary network-based attacks.
+However, the online device may still construct or display malicious transactions. Users must independently verify what they are authorizing on the signing device.
+Does offline signing require an internet connection?
+No. Producing a digital signature is a local cryptographic operation.
+An internet connection is generally needed to retrieve blockchain information, prepare certain transactions, or broadcast signed transactions.
+These functions can be performed by a separate connected device while the signing device remains offline.
+What information is transferred between online and offline devices?
+A typical signing workflow transfers an unsigned transaction or signing request to the offline device, then returns a signature or signed transaction.
+The private signing key does not need to be transferred for this process.
+The exact information exchanged depends on the protocol. Some workflows may

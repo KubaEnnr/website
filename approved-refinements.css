@@ -1,0 +1,70 @@
+/* Approved layout proposals, staged only. Shared spacing in rendered pixels. */
+html,body{background:#090b12;color-scheme:dark;}
+:root{--content-inset:80px;--heading-start:52px;--heading-gap:19.35px;--intro-gap:45.16px;--toc-gap:64.52px;--section-gap:77.42px;--label-gap:19.35px;--panel-gap:19.35px;}
+@media (min-width:761px) and (max-width:1100px){:root{--content-inset:64px;}}
+body:is(.page-install,.page-donation,.page-support,.page-faq) .document{padding-top:var(--heading-start);padding-left:var(--content-inset);padding-right:var(--content-inset);}
+body:is(.page-install,.page-donation,.page-support,.page-faq) .document h1{margin-top:0;margin-bottom:var(--heading-gap);}
+body:is(.page-install,.page-donation,.page-support,.page-faq) .document .page-subtitle{margin:0 0 var(--intro-gap);}
+.page-donation .document .donation-intro .title-copy{margin:0;}
+.page-donation .document .donation-intro.full-width-intro{margin:0 0 var(--toc-gap);}
+body:is(.page-install,.page-donation,.page-support,.page-faq) .document .reference-toc{height:auto;min-height:0;margin:0 0 var(--toc-gap);}
+.page-donation .document .donation-intro .reference-toc{margin-bottom:0;}
+body:is(.page-install,.page-donation,.page-support,.page-faq) .document article>h2:not(.sr-only),body:is(.page-install,.page-donation,.page-support,.page-faq) .document h2.section-label{margin-top:var(--section-gap);margin-bottom:var(--label-gap);}
+body:is(.page-install,.page-donation,.page-support,.page-faq) .document article>h2:not(.sr-only):first-child{margin-top:0;}
+body:is(.page-install,.page-donation,.page-support,.page-faq) .document :is(.doc-panel,.faq-item)+:is(.doc-panel,.faq-item){margin-top:var(--panel-gap);}
+/* Keep the existing art footprint, including full bleed floor and hit areas. */
+.page-install .document .install-scene{margin-top:0;}
+.install-responsive-picture{display:block;width:100%;}
+.install-responsive-picture>img{display:block;width:100%;height:auto;image-rendering:auto;}
+/* Contents option B: only real parent rows have disclosure arrows. */
+.document .reference-toc .toc-entry{min-width:0;}
+.document .reference-toc .toc-entry-line{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start;gap:4px;}
+.document .reference-toc .toc-entry-line>a{min-width:0;}
+.document .reference-toc .toc-toggle{background:transparent;color:var(--text);border:0;padding:0;min-height:44px;width:44px;display:grid;place-items:center;cursor:pointer;}
+.document .reference-toc .toc-toggle span{width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);}
+.document .reference-toc .toc-toggle[aria-expanded=true] span{transform:rotate(135deg);}
+.document .reference-toc .toc-toggle:focus-visible{outline:2px solid var(--lime);}
+.document .reference-toc .toc-children{list-style:none;margin:3px 0 6px 16px;padding:0 0 0 27px;border-left:1px solid var(--border);}
+.document .reference-toc .toc-children[hidden]{display:none;}
+.document .reference-toc .toc-children li{margin:0;}
+.document .reference-toc .toc-children a{display:block;padding:5px 0;font-size:0.87em;font-weight:400;line-height:1.35;}
+.document .reference-toc a:first-of-type .toc-number{background:transparent;color:var(--lime);}
+/* Reference eyes: rounded top, intentional crop only at the lower card edge. */
+.github-card .github-face{right:4%;bottom:0;top:auto;width:35%;height:auto;max-height:none;object-fit:contain;}
+@media(max-width:760px){
+ :root{--content-inset:20px;--heading-start:24px;--heading-gap:12px;--intro-gap:24px;--toc-gap:32px;--section-gap:40px;--label-gap:12px;--panel-gap:12px;}
+ /* Fixed root header with reserved flow space. Do not follow toolbar animation with JS. */
+ body{padding-top:var(--mobile-header-height);}
+ .site-header,.site-header:has(.subnav){position:fixed;inset:0 0 auto;z-index:1000;background:#090b12;}
+ .mobile-nav>nav{top:var(--mobile-header-height);bottom:0;max-height:calc(100dvh - var(--mobile-header-height));}
+ .skip:focus{z-index:1100;}
+ .page-install .document .install-scene{margin-left:calc(-1 * var(--content-inset));margin-right:calc(-1 * var(--content-inset));margin-bottom:48px;}
+ .page-index .features{padding-left:var(--content-inset);padding-right:var(--content-inset);}
+ .document .reference-toc{padding:18px 16px;}
+ .doc-panel>.panel-content,.faq-item>div{padding:16px;}
+ .document .reference-toc .toc-entry-line{grid-template-columns:minmax(0,1fr) 36px;gap:3px;}
+ .document .reference-toc .toc-toggle{width:36px;min-height:36px;}
+ .document .reference-toc .toc-children a{font-size:16px;}
+ .github-card .github-face{width:38%;right:5%;bottom:0;}
+ /* Mobile stickers exactly in the requested two-above / three-below arrangement. */
+ .page-index .hero-art{aspect-ratio:390/520;overflow:visible;isolation:isolate;margin:18px auto 0;}
+ .page-index .hero-art .glow{display:block!important;inset:-9% -10% -8%;background:radial-gradient(ellipse at center,#5111df 0%,#2b0d7b 37%,transparent 74%);}
+ .page-index .hero-art .hero-phone-real{display:block!important;top:15%;left:29%;width:42%;height:auto;border-radius:4px;}
+ .page-index .hero-art .hero-retro{display:block!important;}
+ .page-index .hero-art .tag{display:block!important;top:auto;bottom:auto;left:auto;right:auto;font-size:clamp(12px,4.1vw,18px);font-weight:700;letter-spacing:-.25px;line-height:1.15;padding:5px 6px;border:2px solid #f2f3f7;white-space:nowrap;}
+ .page-index .hero-art .tag-2,.page-index .hero-art .tag-4,.page-index .hero-art .tag-7{display:none!important;}
+ .page-index .hero-art .tag-3{top:2%;left:4%;transform:rotate(6deg);background:#a4ed42;color:#090b12;}
+ .page-index .hero-art .tag-6{top:5%;right:4%;transform:rotate(-7deg);background:#f2f3f7;color:#090b12;border-color:#ef21aa;}
+ .page-index .hero-art .tag-1{bottom:4%;left:6%;transform:rotate(6deg);background:#ef21aa;color:#f2f3f7;}
+ .page-index .hero-art .tag-8{bottom:1.5%;left:50%;transform:translateX(-50%) rotate(-7deg);background:#6832ab;color:#f2f3f7;}
+ .page-index .hero-art .tag-5{bottom:3%;right:10.5%;transform:rotate(9deg);background:#a4ed42;color:#090b12;}
+}
+@media(max-width:360px){:root{--content-inset:16px;}.page-index .hero-art .tag{font-size:clamp(11px,3.8vw,14px);padding:4px 5px;}}
+
+.page-donation .document .donation-intro .title-copy h1{margin-top:0;margin-bottom:var(--heading-gap)}
+.page-donation .document .donation-intro .title-copy .page-subtitle{margin:0 0 var(--intro-gap)}
+@media(max-width:760px){.page-index .hero h1{top:auto;left:auto;right:auto;}}
+
+/* Build 15: grouped FAQ contents, natural height. */
+.page-faq .reference-toc .toc-entry-line>a{font-weight:600;}
+.page-faq .reference-toc .toc-children a{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start;gap:10px;}

@@ -1,3 +1,14 @@
+// Independent subsection disclosure; main title remains a navigation link.
+document.querySelectorAll('.toc-toggle').forEach(button => {
+  button.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    const list = document.getElementById(button.getAttribute('aria-controls'));
+    if (!list) return;
+    button.setAttribute('aria-expanded', String(!expanded));
+    list.hidden = expanded;
+  });
+});
+
 /* Local UI only; no storage, telemetry, or network calls. */
 (() => {
   const control = document.querySelector('.back-control');
@@ -66,3 +77,4 @@
   if (location.hash) revealAnchor();
   refresh();
 })();
+

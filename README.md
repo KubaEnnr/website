@@ -74,3 +74,11 @@ Build 13: Install table of contents retains its native collapsed-by-default deta
 
 
 Build 14: slightly smaller/lighter homepage body copy; larger, medium-bold desktop TOC entries; neutral desktop navigation and TOC highlights; magenta mobile menu arrows/current-page text; FAQ and Support visible titles, subtitles and accents. Prior layouts, store assets, BACK control and Install collapsible TOC preserved.
+
+## Build 15
+- Applies approved design changes: fixed mobile header with reserved flow space (iPhone hardware verification pending), shared spacing, 20px standard mobile margins / 16px at <=360px, expandable TOC rows, five mobile hero stickers, SVG eyes and local WebP assets. Install panel retains its footprint.
+- Homepage feature and introduction copy preserved on request. Install copy minimally corrected; Support, Donation and FAQ reviewed. Password manager treated as available at launch; specific integrations remain release-dependent. Memory Hygiene section added from reviewed draft.
+- Official store and donation destinations remain disabled until supplied. No claim of independent security audit or GrapheneOS endorsement is established by this content review. Homepage marketing claims intentionally retained pending separate approval.
+- Deploy the contents of this folder to a separate build-15 branch for review. No repository write was performed.
+
+Validation: local paths and fragment IDs checked; Chromium in-memory previews at 320, 390 and 1440 CSS pixels showed no horizontal overflow or broken image loads. Mobile header stayed at viewport top after scroll; subsection disclosures opened. Native iPhone Safari and live GitHub deployment not verified. Critical dark background is inline with a CSP hash. Unused legacy asset files removed.

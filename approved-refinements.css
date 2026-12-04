@@ -68,3 +68,30 @@ body:is(.page-install,.page-donation,.page-support,.page-faq) .document :is(.doc
 /* Build 15: grouped FAQ contents, natural height. */
 .page-faq .reference-toc .toc-entry-line>a{font-weight:600;}
 .page-faq .reference-toc .toc-children a{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start;gap:10px;}
+
+/* Build 16: one full-width parent control; links only for terminal entries. */
+.document .reference-toc .toc-parent{width:100%;display:flex;align-items:center;gap:12px;padding:0;min-height:44px;background:transparent;color:var(--text);border:0;font:inherit;font-size:30px;font-weight:600;line-height:1.3;text-align:left;cursor:pointer;overflow-wrap:anywhere;}
+.document .reference-toc .toc-parent .toc-number{flex:none;}
+.toc-chevron{margin-left:auto;flex:0 0 12px;width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform 180ms ease;}
+.toc-parent[aria-expanded=true] .toc-chevron{transform:rotate(45deg);}
+.toc-parent:focus-visible,.menu-disclosure:focus-visible{outline:2px solid var(--lime);outline-offset:3px;}
+.toc-entry .toc-children:not([hidden]){animation:toc-reveal 200ms ease-out;}
+@keyframes toc-reveal{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.toc-entry .toc-children:not([hidden]){animation:none}.toc-chevron,.menu-disclosure svg{transition:none!important}}
+@media(max-width:760px){
+ .document .reference-toc .toc-parent{font-size:18px;font-weight:400;min-height:44px;gap:12px;}
+ .document .reference-toc .toc-parent .toc-number{display:grid;place-items:center;width:30px;height:30px;min-width:30px;white-space:nowrap;line-height:1;overflow-wrap:normal;}
+ .mobile-nav .menu-row .menu-arrow{flex:0 0 44px;width:44px;height:28px;background:#d32397;}
+ .mobile-nav .menu-row .menu-arrow::after{inset:2px;background-size:contain;}
+ .mobile-nav .menu-parent-row{display:flex;align-items:center;justify-content:space-between;min-height:89px;gap:12px;padding:16px 0;border-bottom:2px solid var(--border);}
+ .mobile-nav .menu-parent-row:has(.menu-disclosure[aria-expanded=true]){border-bottom:0;}
+ .mobile-nav .menu-page-link{flex:1;min-width:0;padding:10px 0;border:0;font:30px/1 var(--nav);color:var(--text);}
+ .mobile-nav .menu-disclosure{display:grid;place-items:center;flex:0 0 56px;width:56px;height:48px;border:0;padding:8px;background:#d32397;color:#090b12;cursor:pointer;}
+ .menu-disclosure svg{width:32px;height:32px;transition:transform 180ms ease;}
+ .menu-disclosure[aria-expanded=true] svg{transform:rotate(180deg);}
+ .mobile-nav .menu-section ul[hidden]{display:none;}
+ .mobile-nav .menu-section ul:not([hidden]){display:block;}
+ .document [id]{scroll-margin-top:calc(var(--mobile-header-height,80px) + 16px);}
+}
+
+@media(max-width:760px){.mobile-nav .menu-disclosure,.mobile-nav .menu-row,.mobile-nav .menu-page-link{-webkit-tap-highlight-color:transparent;}}

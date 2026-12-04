@@ -82,3 +82,11 @@ Build 14: slightly smaller/lighter homepage body copy; larger, medium-bold deskt
 - Deploy the contents of this folder to a separate build-15 branch for review. No repository write was performed.
 
 Validation: local paths and fragment IDs checked; Chromium in-memory previews at 320, 390 and 1440 CSS pixels showed no horizontal overflow or broken image loads. Mobile header stayed at viewport top after scroll; subsection disclosures opened. Native iPhone Safari and live GitHub deployment not verified. Critical dark background is inline with a CSP hash. Unused legacy asset files removed.
+
+
+## Build 16
+
+- GET APP: six inline SVG polygons reconstructed from the original stroke masks; no PNG stroke requests. Existing jump timing and border animation retained.
+- Contents: parent rows are buttons; terminal rows are links. Desktop fine-pointer hover opens after 200 ms, closes 3 seconds after leaving, pins after 5 seconds of continuous hover. Clicking a transient expansion pins it; clicking a pinned row closes it. Mobile and keyboard use explicit toggles. Install outer contents remains collapsible.
+- Mobile menu: direct navigation uses the wide reference arrow; Support and FAQ use a separate larger downward chevron button with accessible expanded state. Page title remains a direct link.
+- No content or unrelated layout changes.

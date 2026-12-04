@@ -1,13 +1,52 @@
-// Independent subsection disclosure; main title remains a navigation link.
-document.querySelectorAll('.toc-toggle').forEach(button => {
-  button.addEventListener('click', () => {
-    const expanded = button.getAttribute('aria-expanded') === 'true';
+/* Build 16: hierarchical contents and separate mobile disclosure controls. */
+(() => {
+  const desktop = matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine)');
+  document.querySelectorAll('.toc-entry').forEach(entry => {
+    const button = entry.querySelector(':scope > .toc-parent');
+    const list = button && document.getElementById(button.getAttribute('aria-controls'));
+    if (!list) return;
+    let pinned = false, inside = false, blocked = false;
+    let openTimer, closeTimer, pinTimer;
+    const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+    const setOpen = open => { button.setAttribute('aria-expanded', String(open)); list.hidden = !open; };
+    const clear = () => { clearTimeout(openTimer); clearTimeout(closeTimer); clearTimeout(pinTimer); };
+    const scheduleClose = () => {
+      clearTimeout(closeTimer);
+      if (!pinned && !inside) closeTimer = setTimeout(() => {
+        if (!pinned && !inside && !list.contains(document.activeElement)) setOpen(false);
+      }, 3000);
+    };
+    entry.addEventListener('pointerenter', e => {
+      if (!desktop.matches || e.pointerType === 'touch') return;
+      inside = true; clear();
+      if (pinned || blocked) return;
+      openTimer = setTimeout(() => { if (inside && !blocked) setOpen(true); }, 200);
+      pinTimer = setTimeout(() => { if (inside && !blocked && isOpen()) pinned = true; }, 5000);
+    });
+    entry.addEventListener('pointerleave', () => {
+      inside = false; blocked = false; clear();
+      if (desktop.matches) scheduleClose();
+    });
+    entry.addEventListener('focusout', () => { if (desktop.matches) scheduleClose(); });
+    button.addEventListener('click', () => {
+      clear();
+      if (desktop.matches && isOpen() && !pinned) { pinned = true; return; }
+      if (isOpen()) { pinned = false; blocked = inside; setOpen(false); }
+      else { pinned = true; blocked = false; setOpen(true); }
+    });
+    desktop.addEventListener('change', () => { clear(); inside = false; blocked = false; if (!pinned) setOpen(false); });
+  });
+  document.querySelectorAll('.menu-disclosure').forEach(button => {
     const list = document.getElementById(button.getAttribute('aria-controls'));
     if (!list) return;
-    button.setAttribute('aria-expanded', String(!expanded));
-    list.hidden = expanded;
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', button.getAttribute('aria-label').replace(/^(Expand|Collapse)/, open ? 'Collapse' : 'Expand'));
+      list.hidden = !open;
+    });
   });
-});
+})();
 
 /* Local UI only; no storage, telemetry, or network calls. */
 (() => {
@@ -29,7 +68,8 @@ document.querySelectorAll('.toc-toggle').forEach(button => {
     }
     links.forEach(link => link.classList.remove('active'));
     document.querySelectorAll('.mobile-nav .menu-section li a').forEach(link => {
-      const url = new URL(link.href, location.href);
+      let url;
+      try { url = new URL(link.getAttribute('href'), document.baseURI); } catch { return; }
       const samePage = url.pathname === location.pathname;
       if (samePage && current && url.hash === current.hash) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -73,6 +113,7 @@ document.querySelectorAll('.toc-toggle').forEach(button => {
     while (parent) { if (parent.tagName === 'DETAILS') parent.open = true; parent = parent.parentElement; }
     target.scrollIntoView({block:'start'});
   };
+  document.addEventListener('click', e => { const link = e.target.closest('.toc a[href^="#"]'); if (link && link.hash === location.hash) { e.preventDefault(); revealAnchor(); } });
   window.addEventListener('hashchange', revealAnchor);
   if (location.hash) revealAnchor();
   refresh();

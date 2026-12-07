@@ -94,3 +94,5 @@ Validation: local paths and fragment IDs checked; Chromium in-memory previews at
 
 ## Build 17
 Reference-aligned mobile navigation arrows, GitHub banner arrow, Google Play vector accents and Support Channels panel. Existing WebP artwork and content preserved.
+
+Build 18: mobile hero proportions and placement updated from latest reference; Install contents shared styling and plus/minus; numbered FAQ categories; original Support Channels SVG geometry restored. Existing content and optimized assets retained.

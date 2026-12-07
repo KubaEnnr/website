@@ -90,3 +90,7 @@ Validation: local paths and fragment IDs checked; Chromium in-memory previews at
 - Contents: parent rows are buttons; terminal rows are links. Desktop fine-pointer hover opens after 200 ms, closes 3 seconds after leaving, pins after 5 seconds of continuous hover. Clicking a transient expansion pins it; clicking a pinned row closes it. Mobile and keyboard use explicit toggles. Install outer contents remains collapsible.
 - Mobile menu: direct navigation uses the wide reference arrow; Support and FAQ use a separate larger downward chevron button with accessible expanded state. Page title remains a direct link.
 - No content or unrelated layout changes.
+
+
+## Build 17
+Reference-aligned mobile navigation arrows, GitHub banner arrow, Google Play vector accents and Support Channels panel. Existing WebP artwork and content preserved.

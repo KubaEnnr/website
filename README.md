@@ -1,3 +1,10 @@
+# Build 19 updates
+
+- Shared unnumbered table of contents with reference arrow controls.
+- Desktop hover keeps all open rows expanded while the pointer is anywhere inside the contents; temporary rows close after three seconds outside and five-second row hover pins them.
+- Consistent subpage and burger-menu title sizes, updated back-to-top icon, relocated Install contents above GitHub, corrected mobile Google Play arrow.
+- Asset cache revision 19.
+
 # SNGGLE website — Build 05
 
 This standalone website follows the original Refined Design iteration 02 and the user's latest Donation Page (2) and Support Page (2) references. The rejected redesign is not used. No change was made to the original Figma or GitHub files.

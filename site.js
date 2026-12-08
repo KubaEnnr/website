@@ -2,6 +2,8 @@
 (() => {
   const desktop = matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine)');
   document.querySelectorAll('.toc-entry').forEach(entry => {
+    const contents = entry.closest('.reference-toc');
+    let overContents = false;
     const button = entry.querySelector(':scope > .toc-parent');
     const list = button && document.getElementById(button.getAttribute('aria-controls'));
     if (!list) return;
@@ -12,10 +14,19 @@
     const clear = () => { clearTimeout(openTimer); clearTimeout(closeTimer); clearTimeout(pinTimer); };
     const scheduleClose = () => {
       clearTimeout(closeTimer);
-      if (!pinned && !inside) closeTimer = setTimeout(() => {
-        if (!pinned && !inside && !list.contains(document.activeElement)) setOpen(false);
+      if (!pinned && !inside && !overContents) closeTimer = setTimeout(() => {
+        if (!pinned && !inside && !overContents && !list.contains(document.activeElement)) setOpen(false);
       }, 3000);
     };
+    contents.addEventListener('pointerenter', e => {
+      if (!desktop.matches || e.pointerType === 'touch') return;
+      overContents = true;
+      clearTimeout(closeTimer);
+    });
+    contents.addEventListener('pointerleave', () => {
+      overContents = false;
+      if (desktop.matches) scheduleClose();
+    });
     entry.addEventListener('pointerenter', e => {
       if (!desktop.matches || e.pointerType === 'touch') return;
       inside = true; clear();
@@ -34,7 +45,7 @@
       if (isOpen()) { pinned = false; blocked = inside; setOpen(false); }
       else { pinned = true; blocked = false; setOpen(true); }
     });
-    desktop.addEventListener('change', () => { clear(); inside = false; blocked = false; if (!pinned) setOpen(false); });
+    desktop.addEventListener('change', () => { clear(); inside = false; overContents = false; blocked = false; if (!pinned) setOpen(false); });
   });
   document.querySelectorAll('.menu-disclosure').forEach(button => {
     const list = document.getElementById(button.getAttribute('aria-controls'));

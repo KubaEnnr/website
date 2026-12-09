@@ -1,3 +1,11 @@
+# Build 20 updates
+
+- Consistent primary contents font weight.
+- Shared SVG download arrow geometry and rendered width.
+- Supplied collapsed and expanded back-to-top artwork.
+- Release-ready public copy across the site. Existing confirmed destinations are retained; payment addresses, store listing URLs and direct support destinations still need project-provided values.
+- Asset cache revision 20.
+
 # Build 19 updates
 
 - Shared unnumbered table of contents with reference arrow controls.

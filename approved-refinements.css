@@ -226,3 +226,40 @@ body:is(.page-install,.page-donation,.page-support,.page-faq) .document h1{font-
 @media(max-width:760px) and (hover:none){
  .back-control:hover:not(.at-bottom):not(:focus-visible){padding:0;}
 }
+
+/* Build 20: identical primary contents font weights and shared download arrow. */
+.document .reference-toc > a,
+.document .reference-toc > a:first-of-type,
+.document .reference-toc .toc-parent,
+.document .reference-toc:not(:has(.toc-parent)) > a{font-weight:600;}
+:root{--download-arrow-width:min(72px,13.8vw);}
+.download-arrow{position:absolute;left:var(--arrow-x);top:var(--arrow-y);width:var(--download-arrow-width);aspect-ratio:118/112;transform:translate(-50%,-50%);background:url('assets/download-arrow.svg') center/contain no-repeat;pointer-events:none;z-index:4;}
+.graphic-download{--arrow-x:73.8%;--arrow-y:49.5%;}
+.desktop-play{--arrow-x:75%;--arrow-y:55%;}
+.mobile-art-play{--arrow-x:71.3%;--arrow-y:48.2%;}
+/* Replace the baked-in arrows with a stationary vector, retaining the background glow. */
+.graphic-download::before,.desktop-play::before{content:'';position:absolute;left:var(--arrow-x);top:var(--arrow-y);transform:translate(-50%,-50%);width:18%;height:54%;background:radial-gradient(ellipse at center,#29134e 0%,#1c1237 60%,#0d0e16 100%);mask-image:radial-gradient(ellipse closest-side,black 83%,transparent 100%);pointer-events:none;z-index:2;}
+.graphic-download::before{width:22%;height:70%;}
+.desktop-play::before{width:20%;height:68%;}
+/* Two original supplied back-to-top states, with a shared bottom edge. */
+.back-control,.back-control.at-bottom{--back-icon-width:48px;--back-expanded-width:161.6px;--back-height:68.8px;display:flex;justify-content:flex-end;align-items:flex-end;width:var(--back-icon-width);min-width:0;height:var(--back-height);background:transparent;border:0;padding:0;gap:0;box-shadow:none;transition:width .18s ease;}
+.back-control .back-icon,.back-control .back-expanded{position:absolute;right:0;bottom:0;display:block;height:auto;max-width:none;pointer-events:none;transition:opacity .14s ease;}
+.back-control .back-icon{width:var(--back-icon-width);opacity:1;}
+.back-control .back-expanded{width:var(--back-expanded-width);opacity:0;clip-path:inset(0 0 0 calc(100% - var(--back-icon-width)));transition:opacity .14s ease,clip-path .18s ease;}
+.back-control:is(:hover,:focus-visible,.at-bottom){width:var(--back-expanded-width);padding:0;gap:0;}
+.back-control:is(:hover,:focus-visible,.at-bottom) .back-icon{opacity:0;}
+.back-control:is(:hover,:focus-visible,.at-bottom) .back-expanded{opacity:1;clip-path:inset(0);}
+.payment-layout:has(.payment-address:only-child){display:block;}
+.copy-address:is(a){text-decoration:underline;opacity:1;cursor:pointer;}
+@media(max-width:760px){
+ .back-control,.back-control.at-bottom{--back-icon-width:30px;--back-expanded-width:101px;--back-height:43px;}
+ .back-control:is(:hover,:focus-visible,.at-bottom){padding:0;}
+}
+@media(max-width:760px) and (hover:none){
+ .back-control:hover:not(.at-bottom):not(:focus-visible){width:var(--back-icon-width);padding:0;}
+ .back-control:hover:not(.at-bottom):not(:focus-visible) .back-icon{opacity:1;}
+ .back-control:hover:not(.at-bottom):not(:focus-visible) .back-expanded{opacity:0;clip-path:inset(0 0 0 calc(100% - var(--back-icon-width)));}
+}
+@media(prefers-reduced-motion:reduce){
+ .back-control,.back-control .back-icon,.back-control .back-expanded{transition:none;}
+}
